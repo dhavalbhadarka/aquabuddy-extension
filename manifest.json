@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "AquaBuddy — Your Cute Water Reminder Buddy",
+  "short_name": "AquaBuddy",
+  "description": "A living desktop pet that wanders your browser, reminds you to drink water, and celebrates every sip with you.",
+  "version": "2.2.0",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_title": "AquaBuddy"
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": [
+        "shared/constants.js",
+        "shared/storage.js",
+        "shared/helpers.js",
+        "shared/dialog.js",
+        "shared/audio.js",
+        "content/pet-engine.js",
+        "content/character-manager.js",
+        "content/content.js"
+      ],
+      "css": ["content/character.css", "content/animations.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "options_page": "options/options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/pixelbuddy/*.png"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "idle",
+    "tabs"
+  ],
+  "host_permissions": [],
+  "minimum_chrome_version": "110"
+}

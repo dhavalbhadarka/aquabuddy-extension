@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AquaBuddy Settings</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/components.css" />
+<link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="options-app aqua-ui" id="options-app" data-theme="light">
+    <header class="options-header">
+      <span class="options-drop" aria-hidden="true">💧</span>
+      <div>
+        <h1>AquaBuddy Settings</h1>
+        <p>Fine-tune your hydration companion.</p>
+      </div>
+    </header>
+
+    <div class="options-grid">
+
+      <section class="opt-card">
+        <h2>Reminders</h2>
+        <div class="field">
+          <label id="interval-label">Reminder interval</label>
+          <div class="chip-row" id="interval-chips" role="group" aria-labelledby="interval-label"></div>
+          <div class="custom-row" id="custom-row">
+            <label for="custom-input">Custom interval (minutes)</label>
+            <input type="number" min="1" id="custom-input" />
+          </div>
+        </div>
+        <div class="field toggle-row">
+          <span>Do Not Disturb (skip while locked or in fullscreen)</span>
+          <label class="switch"><input type="checkbox" id="toggle-dnd" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <section class="opt-card">
+        <h2>👦👧 Buddy Mode</h2>
+        <div class="field toggle-row">
+          <span>Swap the droplet for a human companion</span>
+          <label class="switch"><input type="checkbox" id="toggle-buddy-mode" /><span class="slider"></span></label>
+        </div>
+        <p class="hint">A premium optional character pack — two water-bottle-carrying companions instead of the classic droplet. Turning this off restores your Classic character exactly as it was.</p>
+        <div id="buddy-mode-options" class="buddy-mode-options">
+          <div class="field">
+            <label id="buddy-selection-label">Buddy character</label>
+            <div class="chip-row" id="buddy-selection-chips" role="group" aria-labelledby="buddy-selection-label"></div>
+          </div>
+          <div class="field toggle-row">
+            <span>Buddy animation</span>
+            <label class="switch"><input type="checkbox" id="toggle-buddy-animation" /><span class="slider"></span></label>
+          </div>
+          <div class="field toggle-row">
+            <span>Buddy voice (reads reminders aloud)</span>
+            <label class="switch"><input type="checkbox" id="toggle-buddy-voice" /><span class="slider"></span></label>
+          </div>
+          <div class="field toggle-row">
+            <span>Buddy expressions</span>
+            <label class="switch"><input type="checkbox" id="toggle-buddy-expressions" /><span class="slider"></span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="opt-card">
+        <h2>🚶 Pixel Buddy</h2>
+        <div class="field toggle-row">
+          <span>A pixel-art companion that walks in only for reminders</span>
+          <label class="switch"><input type="checkbox" id="toggle-pixel-mode" /><span class="slider"></span></label>
+        </div>
+        <p class="hint">Instead of living on the page, Pixel Buddy stays off-screen and walks in from the corner when it's time to drink, then walks back out. Turning this on switches off Buddy Mode (and the Living Pet setting doesn't apply while it's active).</p>
+      </section>
+
+      <section class="opt-card">
+        <h2>Living Pet</h2>
+        <div class="field toggle-row">
+          <span>Keep AquaBuddy on the page as a living desktop pet</span>
+          <label class="switch"><input type="checkbox" id="toggle-pet" /><span class="slider"></span></label>
+        </div>
+        <p class="hint">When off, AquaBuddy only appears for reminders instead of wandering the page between them.</p>
+        <div class="field">
+          <label>Buddy position</label>
+          <button class="btn btn-outline" id="reset-position-btn">Reset position on page</button>
+        </div>
+      </section>
+
+      <section class="opt-card">
+        <h2>Experience</h2>
+        <div class="field toggle-row">
+          <span>Sound effects</span>
+          <label class="switch"><input type="checkbox" id="toggle-sound" /><span class="slider"></span></label>
+        </div>
+        <div class="field toggle-row">
+          <span>Character animations</span>
+          <label class="switch"><input type="checkbox" id="toggle-animation" /><span class="slider"></span></label>
+        </div>
+        <div class="field">
+          <label id="motion-label">Motion</label>
+          <div class="chip-row" id="motion-chips" role="group" aria-labelledby="motion-label"></div>
+        </div>
+      </section>
+
+      <section class="opt-card">
+        <h2>Theme</h2>
+        <div class="theme-grid" id="theme-grid"></div>
+      </section>
+
+      <section class="opt-card wide">
+        <h2>Choose your buddy</h2>
+        <p class="hint" id="shop-buddy-note" hidden>Buddy Mode is active, so your Classic character is parked for now — turn it off above to bring it back.</p>
+        <div class="shop-grid" id="shop-grid"></div>
+      </section>
+
+      <section class="opt-card wide">
+        <h2>Statistics</h2>
+        <div class="stats-grid" id="stats-grid"></div>
+      </section>
+
+      <section class="opt-card wide">
+        <h2>Achievements</h2>
+        <div class="achievements-list" id="achievements-list" role="list"></div>
+      </section>
+
+      <section class="opt-card wide about-card">
+        <h2>About AquaBuddy</h2>
+        <p>AquaBuddy runs entirely on your device. No account, no servers, no data ever leaves your browser.</p>
+        <p class="version">Version 2.0.0</p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/helpers.js"></script>
+  <script src="../shared/ui-shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

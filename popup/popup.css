@@ -1,0 +1,74 @@
+/**
+ * popup/popup.css
+ * Page-specific layout only. Colors, buttons, chips, switches, tabs,
+ * shop/theme grids, and achievement rows all come from
+ * shared/tokens.css + shared/components.css.
+ */
+
+body { margin: 0; width: 380px; }
+
+.app {
+  min-height: 560px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 8px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-drop { font-size: 30px; filter: drop-shadow(0 4px 8px rgba(14,165,233,0.35)); animation: aqua-popup-float 3s var(--ease-standard) infinite; }
+@keyframes aqua-popup-float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+.brand h1 { font-size: 17px; margin: 0; letter-spacing: -0.2px; }
+.tagline { font-size: 11px; margin: 0; color: var(--ink-soft); }
+
+.tabs { margin: 0 14px 10px; }
+.tab-panels { padding: 4px 14px 14px; }
+.panel { display: none; flex-direction: column; gap: 12px; }
+.panel.active { display: flex; }
+
+.hero-card { display: flex; align-items: center; gap: 14px; }
+.hero-character {
+  font-size: 46px; width: 64px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--secondary), var(--primary));
+  border-radius: 50%;
+  box-shadow: var(--shadow-glow);
+  animation: aqua-popup-float 3s var(--ease-standard) infinite;
+}
+.hero-info { flex: 1; min-width: 0; }
+.level-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.level-badge { background: linear-gradient(135deg, var(--purple), var(--pink)); color: white; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: var(--r-pill); }
+.level-title { font-weight: 700; font-size: 13px; }
+.xp-label { font-size: 10.5px; color: var(--ink-soft); margin-top: 4px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-card { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.stat-icon { font-size: 20px; }
+.stat-value { font-size: 20px; font-weight: 800; }
+.stat-label { font-size: 10.5px; color: var(--ink-soft); }
+
+.next-reminder-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.next-reminder-text { display: flex; flex-direction: column; }
+.next-reminder-text .label { font-size: 10.5px; color: var(--ink-soft); }
+.next-reminder-text .value { font-size: 15px; font-weight: 800; }
+.next-reminder-card .btn { white-space: nowrap; }
+
+.progress-card .label { font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
+.progress-caption { font-size: 10.5px; color: var(--ink-soft); margin-top: 6px; }
+
+.toggle-list { display: flex; flex-direction: column; gap: 12px; }
+
+.custom-interval-row { display: none; align-items: center; gap: 8px; font-size: 11.5px; margin-top: 8px; }
+.custom-interval-row.visible { display: flex; }
+.custom-interval-row input {
+  width: 70px; padding: 6px 8px; border-radius: var(--r-sm); border: 1px solid var(--card-border);
+  background: transparent; color: var(--ink); font-family: inherit;
+}
+
+.shop-header { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--ink-soft); padding: 0 2px; }
+.xp-pill { background: linear-gradient(135deg, var(--purple), var(--pink)); color: white; padding: 4px 10px; border-radius: var(--r-pill); font-weight: 800; font-size: 11px; }
+
+.hint { font-size: 11px; color: var(--ink-soft); margin: 6px 2px 0; }
+.buddy-mode-options { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--card-border); display: flex; flex-direction: column; gap: 10px; }
+.buddy-sub-toggle { font-size: var(--fs-sm); font-weight: 600; }
+.shop-grid.shop-disabled { opacity: 0.45; pointer-events: none; }

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AquaBuddy</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/components.css" />
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app aqua-ui" id="app" data-theme="light">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-drop" aria-hidden="true">💧</span>
+        <div>
+          <h1>AquaBuddy</h1>
+          <p class="tagline">Your Cute Water Reminder Buddy</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="options-btn" title="Open full settings" aria-label="Open full settings">⚙️</button>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="AquaBuddy sections">
+      <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-home" id="tabbtn-home" data-tab="home">Home</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-stats" id="tabbtn-stats" data-tab="stats">Stats</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-shop" id="tabbtn-shop" data-tab="shop">Shop</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-achievements" id="tabbtn-achievements" data-tab="achievements">Awards</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-settings" id="tabbtn-settings" data-tab="settings">Settings</button>
+    </nav>
+
+    <main class="tab-panels">
+
+      <!-- HOME -->
+      <section class="panel active" id="panel-home" role="tabpanel" aria-labelledby="tabbtn-home">
+        <div class="card hero-card">
+          <div class="hero-character" id="hero-character">💧</div>
+          <div class="hero-info">
+            <div class="level-row">
+              <span class="level-badge" id="level-badge">Lv. 1</span>
+              <span class="level-title" id="level-title">Water Drop</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="xp-bar-fill"></div></div>
+            <div class="xp-label" id="xp-label">0 / 400 XP</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card stat-card">
+            <span class="stat-icon" aria-hidden="true">🔥</span>
+            <span class="stat-value count-up" id="stat-streak">0</span>
+            <span class="stat-label">Day Streak</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon" aria-hidden="true">✅</span>
+            <span class="stat-value count-up" id="stat-today">0</span>
+            <span class="stat-label">Today's Sips</span>
+          </div>
+        </div>
+
+        <div class="card next-reminder-card">
+          <div class="next-reminder-text">
+            <span class="label">Next reminder in</span>
+            <span class="value" id="next-reminder-value">—</span>
+          </div>
+          <button class="btn btn-primary" id="give-water-now-btn">💧 Give Water Now</button>
+        </div>
+
+        <div class="card progress-card">
+          <div class="label">Today's progress</div>
+          <div class="bar-track"><div class="bar-fill purple-fill" id="today-progress-fill"></div></div>
+          <div class="progress-caption" id="today-progress-caption">0 of 8 glasses</div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="panel" id="panel-stats" role="tabpanel" aria-labelledby="tabbtn-stats" hidden>
+        <div class="grid-2">
+          <div class="card stat-card"><span class="stat-icon" aria-hidden="true">📅</span><span class="stat-value count-up" id="s-today-reminders">0</span><span class="stat-label">Reminders Today</span></div>
+          <div class="card stat-card"><span class="stat-icon" aria-hidden="true">👍</span><span class="stat-value count-up" id="s-today-accepted">0</span><span class="stat-label">Accepted Today</span></div>
+          <div class="card stat-card"><span class="stat-icon" aria-hidden="true">💤</span><span class="stat-value count-up" id="s-today-ignored">0</span><span class="stat-label">Ignored Today</span></div>
+          <div class="card stat-card"><span class="stat-icon" aria-hidden="true">🏆</span><span class="stat-value count-up" id="s-longest-streak">0</span><span class="stat-label">Longest Streak</span></div>
+        </div>
+        <div class="card">
+          <div class="label">Completion rate</div>
+          <div class="bar-track"><div class="bar-fill" id="completion-fill"></div></div>
+          <div class="progress-caption" id="completion-caption">0%</div>
+        </div>
+        <div class="card">
+          <div class="label">Last 7 days</div>
+          <div class="bar-chart" id="weekly-chart"></div>
+        </div>
+        <div class="card">
+          <div class="label">Last 30 days</div>
+          <div class="bar-chart bar-chart-small" id="monthly-chart"></div>
+        </div>
+      </section>
+
+      <!-- SHOP -->
+      <section class="panel" id="panel-shop" role="tabpanel" aria-labelledby="tabbtn-shop" hidden>
+        <div class="shop-header">
+          <span>Unlock buddies with XP — no real money.</span>
+          <span class="xp-pill" id="shop-xp-pill">0 XP</span>
+        </div>
+        <p class="hint" id="shop-buddy-note" hidden>Buddy Mode is active, so your Classic character is parked for now — turn it off in Settings to bring it back.</p>
+        <div class="shop-grid" id="shop-grid"></div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section class="panel" id="panel-achievements" role="tabpanel" aria-labelledby="tabbtn-achievements" hidden>
+        <div class="achievements-list" id="achievements-list" role="list"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tabbtn-settings" hidden>
+        <div class="card">
+          <div class="label">Reminder interval</div>
+          <div class="chip-row" id="interval-chips"></div>
+          <div class="custom-interval-row" id="custom-interval-row">
+            <label for="custom-interval-input">Custom (minutes)</label>
+            <input type="number" min="1" id="custom-interval-input" />
+          </div>
+        </div>
+
+        <div class="card toggle-list">
+          <div class="toggle-row">
+            <span>🐾 Living desktop pet</span>
+            <label class="switch"><input type="checkbox" id="toggle-pet" /><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <span>🔊 Sound effects</span>
+            <label class="switch"><input type="checkbox" id="toggle-sound" /><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <span>🎬 Character animations</span>
+            <label class="switch"><input type="checkbox" id="toggle-animation" /><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <span>🌙 Do Not Disturb</span>
+            <label class="switch"><input type="checkbox" id="toggle-dnd" /><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toggle-row">
+            <span>👦👧 Buddy Mode</span>
+            <label class="switch"><input type="checkbox" id="toggle-buddy-mode" /><span class="slider"></span></label>
+          </div>
+          <p class="hint" id="buddy-mode-hint">Swap the droplet for a human companion who carries a water bottle everywhere.</p>
+          <div id="buddy-mode-options" class="buddy-mode-options">
+            <div class="label">Buddy character</div>
+            <div class="chip-row" id="buddy-selection-chips"></div>
+            <div class="toggle-row buddy-sub-toggle">
+              <span>🎬 Buddy animation</span>
+              <label class="switch"><input type="checkbox" id="toggle-buddy-animation" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row buddy-sub-toggle">
+              <span>🔊 Buddy voice</span>
+              <label class="switch"><input type="checkbox" id="toggle-buddy-voice" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row buddy-sub-toggle">
+              <span>😊 Buddy expressions</span>
+              <label class="switch"><input type="checkbox" id="toggle-buddy-expressions" /><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toggle-row">
+            <span>🚶 Pixel Buddy</span>
+            <label class="switch"><input type="checkbox" id="toggle-pixel-mode" /><span class="slider"></span></label>
+          </div>
+          <p class="hint">A pixel-art companion that stays off-screen and walks in only when it's time to drink, instead of living on the page. Turns off Buddy Mode.</p>
+        </div>
+
+        <div class="card">
+          <div class="label">Theme</div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+
+        <div class="card">
+          <button class="btn btn-outline" id="reset-position-btn">Reset buddy's position on page</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/helpers.js"></script>
+  <script src="../shared/ui-shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

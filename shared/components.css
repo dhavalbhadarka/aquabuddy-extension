@@ -1,0 +1,236 @@
+/**
+ * shared/components.css
+ * Every reusable visual component in one place. Both popup.css and
+ * options.css import this file and only add their own page layout on
+ * top, instead of each re-declaring buttons/cards/switches/etc.
+ */
+
+.aqua-ui * { box-sizing: border-box; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: var(--r-md);
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring), filter var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.btn:hover { transform: translateY(-1px) scale(1.01); filter: brightness(1.05); }
+.btn:active { transform: translateY(0) scale(0.96); transition-duration: 60ms; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  box-shadow: var(--shadow-glow);
+}
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--card-border);
+  color: var(--ink);
+  width: 100%;
+}
+.btn-outline:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+
+/* ---------- Chips (segmented choice buttons) ---------- */
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.chip {
+  border: 1.5px solid var(--card-border);
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-spring);
+}
+.chip:hover { transform: translateY(-1px); }
+.chip.active {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  border-color: transparent;
+}
+
+/* ---------- Toggle switches ---------- */
+.switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.switch .slider {
+  position: absolute; inset: 0; background: var(--track); border-radius: var(--r-pill);
+  transition: background var(--dur-base) var(--ease-standard);
+  pointer-events: none;
+}
+.switch .slider::before {
+  content: ''; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px;
+  background: white; border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.switch input:checked + .slider { background: linear-gradient(135deg, var(--secondary), var(--primary)); }
+.switch input:checked + .slider::before { transform: translateX(18px); }
+.switch input:focus-visible + .slider { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-md); font-weight: 600; }
+
+/* ---------- Progress / XP bars ---------- */
+.bar-track { height: 9px; border-radius: var(--r-pill); background: var(--track); overflow: hidden; }
+.bar-fill {
+  height: 100%; width: 0%; border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  transition: width var(--dur-slow) var(--ease-out-expo);
+}
+.bar-fill.purple-fill { background: linear-gradient(90deg, var(--purple), var(--primary)); }
+
+/* ---------- Animated segmented tab bar ---------- */
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-md);
+  padding: 4px;
+}
+.tab-indicator {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: 0;
+  border-radius: calc(var(--r-md) - 4px);
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  box-shadow: var(--shadow-glow);
+  transition: transform var(--dur-base) var(--ease-spring), width var(--dur-base) var(--ease-spring);
+  z-index: 0;
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  font-family: inherit;
+  padding: 8px 4px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease-standard);
+}
+.tab.active { color: white; }
+
+/* ---------- Shop grid ---------- */
+.shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+.shop-item {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-md);
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-standard);
+}
+.shop-item:hover { transform: translateY(-3px) scale(1.03); box-shadow: var(--shadow-md); }
+.shop-item:active { transform: translateY(-1px) scale(0.98); }
+.shop-item.selected { outline: 2.5px solid var(--primary); outline-offset: -1px; }
+.shop-item.locked { opacity: 0.5; cursor: not-allowed; }
+.shop-item.locked:hover { transform: none; box-shadow: none; }
+.shop-item .emoji { font-size: 28px; display: block; margin-bottom: 4px; }
+.shop-item .name { font-size: var(--fs-xs); font-weight: 700; display: block; }
+.shop-item .cost { font-size: 9px; color: var(--ink-soft); display: block; margin-top: 2px; }
+.shop-item .equipped-badge {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--success); color: white; font-size: 9px; font-weight: 800;
+  width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Theme swatches ---------- */
+.theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+.theme-swatch {
+  height: 46px; border-radius: var(--r-md); cursor: pointer; border: 2px solid transparent;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px;
+  font-size: 9.5px; font-weight: 700; color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.theme-swatch:hover { transform: translateY(-2px) scale(1.03); }
+.theme-swatch.active { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+
+/* ---------- Achievements ---------- */
+.achievements-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.achievement-row {
+  display: flex; align-items: center; gap: var(--sp-3);
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--r-md); padding: 10px 12px;
+  transition: transform var(--dur-base) var(--ease-standard), opacity var(--dur-base) var(--ease-standard);
+}
+.achievement-row.locked { opacity: 0.42; }
+.achievement-row.newly-unlocked { animation: aqua-achievement-pop var(--dur-slow) var(--ease-spring); }
+@keyframes aqua-achievement-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.achievement-icon { font-size: 22px; line-height: 1; }
+.achievement-name { font-weight: 700; font-size: var(--fs-md); }
+.achievement-desc { font-size: var(--fs-xs); color: var(--ink-soft); }
+
+/* ---------- Numeric count-up (used for XP / stat values) ---------- */
+.count-up { font-variant-numeric: tabular-nums; }
+
+/* ---------- Skeleton loading shimmer ---------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--track);
+  border-radius: var(--r-sm);
+  color: transparent !important;
+}
+.skeleton::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-100%);
+  animation: aqua-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes aqua-shimmer { to { transform: translateX(100%); } }
+
+/* ---------- Icon buttons ---------- */
+.icon-btn {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  border-radius: var(--r-sm);
+  width: 34px; height: 34px;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.icon-btn:hover { transform: rotate(18deg) scale(1.06); }
+.icon-btn:active { transform: rotate(18deg) scale(0.94); }
+
+/* ---------- Simple bar chart ---------- */
+.bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 90px; margin-top: var(--sp-2); }
+.bar-chart-small .bar-col .bar { width: 6px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar-col .bar {
+  width: 100%;
+  background: linear-gradient(180deg, var(--secondary), var(--primary));
+  border-radius: 6px 6px 2px 2px;
+  min-height: 3px;
+  transition: height var(--dur-slow) var(--ease-out-expo);
+}
+.bar-label { font-size: 8.5px; color: var(--ink-soft); text-align: center; margin-top: 4px; }

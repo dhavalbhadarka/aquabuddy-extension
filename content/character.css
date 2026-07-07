@@ -1,0 +1,490 @@
+/**
+ * content/character.css
+ * Draws the AquaBuddy droplet mascot entirely in CSS (no image assets)
+ * and lays out the persistent, draggable desktop-pet widget that
+ * content.js + pet-engine.js inject into every page.
+ */
+
+:root {
+  --aqua-primary: #0ea5e9;
+  --aqua-primary-dark: #0369a1;
+  --aqua-secondary: #22d3ee;
+  --aqua-purple: #8b5cf6;
+  --aqua-pink: #f472b6;
+  --aqua-amber: #f59e0b;
+  --aqua-ink: #0f2540;
+  --aqua-white: #ffffff;
+  --aqua-mini-size: 52px;
+  --aqua-full-size: 88px;
+  --pixel-height: 220px;
+  --pixel-width: 125px; /* matches the sprite's ~476:841 aspect ratio at --pixel-height */
+}
+
+.aqua-root {
+  position: fixed;
+  z-index: 2147483000;
+  width: var(--aqua-full-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  contain: layout style;
+  will-change: transform;
+}
+
+/* Pixel Buddy's root sizes to its own (taller, narrower) sprite instead of the
+   classic/CSS-buddy footprint — see .aqua-character[data-mode="pixel"] below. */
+.aqua-root[data-char-mode="pixel"] {
+  width: var(--pixel-width);
+}
+
+.aqua-root.aqua-entering { opacity: 0; }
+.aqua-root.aqua-quiet-hidden { opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+
+/* The pet is ALWAYS present once mounted (living desktop pet, not a popup) — it
+   only shrinks to a quiet corner presence instead of disappearing. */
+.aqua-character {
+  position: relative;
+  width: var(--aqua-full-size);
+  height: 96px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  filter: drop-shadow(0 8px 14px rgba(14, 165, 233, 0.32));
+  transform-origin: 50% 100%;
+  transition: width var(--dur-slow, 380ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1)),
+              height var(--dur-slow, 380ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1)),
+              filter 200ms ease;
+}
+.aqua-character:active { cursor: grabbing; }
+.aqua-character:focus-visible { outline: 2.5px solid var(--aqua-primary); outline-offset: 4px; border-radius: 50%; }
+
+/* Contact shadow that breathes with the bounce/bob animations, selling the
+   "sitting on your page" feeling rather than "floating widget". */
+.aqua-shadow {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 46%;
+  height: 8px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(3, 105, 161, 0.35), transparent 70%);
+  border-radius: 50%;
+  transition: width 250ms ease, opacity 250ms ease;
+  pointer-events: none;
+}
+
+.aqua-visual {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+/* All three character-provider layers fill the same box; exactly one is
+   visible at a time (toggled by content/character-manager.js). */
+.aqua-classic-layer, .aqua-buddy-layer, .aqua-pixel-layer {
+  position: absolute;
+  inset: 0;
+}
+.aqua-buddy-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ---------- Pixel Buddy: fixed-size sprite, always shown at "full" size ---------- */
+/* Decorative only — never clickable/draggable/focusable; the speech bubble
+   (a sibling, not a descendant) keeps its own normal pointer-events. */
+.aqua-character[data-mode="pixel"] {
+  width: var(--pixel-width);
+  height: var(--pixel-height);
+  cursor: default;
+  pointer-events: none;
+}
+.aqua-character[data-mode="pixel"] .aqua-shadow { width: 60%; bottom: -2px; }
+/* Override the classic/buddy blue glow (meant for the CSS-drawn shapes) — the
+   sprite already has its own tighter shadow via .aqua-pixel-img, so stacking
+   both produced a hazy blue halo around the character. */
+.aqua-character[data-mode="pixel"] { filter: none; }
+
+.aqua-pixel-layer {
+  display: flex; /* character-manager toggles visibility via inline style: '' (this) vs 'none' */
+  align-items: flex-end;
+  justify-content: center;
+}
+.aqua-pixel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 10px 12px rgba(15, 37, 64, 0.35));
+}
+
+/* ---------- Mini (idle desktop-pet) mode ---------- */
+.aqua-character.aqua-mini {
+  width: var(--aqua-mini-size);
+  height: 58px;
+}
+.aqua-character.aqua-mini .aqua-body { bottom: 8px; }
+.aqua-character.aqua-mini .aqua-eyes { top: 20px; gap: 9px; }
+.aqua-character.aqua-mini .aqua-eye { width: 7px; height: 8px; }
+.aqua-character.aqua-mini .aqua-mouth { top: 30px; width: 9px; height: 5px; border-width: 1.6px; }
+.aqua-character.aqua-mini .aqua-blush { top: 28px; width: 6px; height: 4px; }
+.aqua-character.aqua-mini .aqua-highlight { top: 9px; left: 9px; width: 9px; height: 13px; }
+.aqua-character.aqua-mini .aqua-arm { width: 9px; height: 5px; top: 26px; }
+.aqua-character.aqua-mini .aqua-feet { display: none; }
+.aqua-character.aqua-mini .aqua-emoji-overlay { font-size: 27px; }
+
+.aqua-body {
+  position: absolute;
+  inset: 0;
+  bottom: 14px;
+  background: linear-gradient(160deg, var(--aqua-secondary) 0%, var(--aqua-primary) 65%, var(--aqua-primary-dark) 100%);
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  box-shadow: inset -6px -8px 14px rgba(3, 105, 161, 0.45), inset 6px 6px 10px rgba(255, 255, 255, 0.35);
+  transition: inherit;
+}
+.aqua-body::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 26px;
+  height: 30px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(160deg, var(--aqua-secondary), var(--aqua-primary));
+  border-radius: 0 70% 70% 70%;
+}
+.aqua-mini .aqua-body::before { width: 15px; height: 17px; top: -8px; }
+
+.aqua-highlight {
+  position: absolute;
+  top: 16px; left: 16px;
+  width: 16px; height: 22px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.aqua-eyes {
+  position: absolute;
+  top: 34px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 14px;
+  transition: top 250ms ease, gap 250ms ease;
+}
+.aqua-eye {
+  width: 11px; height: 13px;
+  background: var(--aqua-ink);
+  border-radius: 50%;
+  position: relative;
+  transition: height 0.08s ease, transform 0.08s ease, width 250ms ease;
+}
+.aqua-pupil-highlight {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 4px; height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  /* Cursor-tracking offset is applied by pet-engine.js via these custom props */
+  transform: translate(var(--aqua-pupil-x, 0px), var(--aqua-pupil-y, 0px));
+  transition: transform 90ms linear;
+}
+
+.aqua-blush { position: absolute; top: 48px; width: 10px; height: 6px; background: var(--aqua-pink); border-radius: 50%; opacity: 0.75; }
+.aqua-blush-left { left: 10px; }
+.aqua-blush-right { right: 10px; }
+
+.aqua-mouth {
+  position: absolute; top: 50px; left: 50%;
+  width: 14px; height: 8px;
+  transform: translateX(-50%);
+  border: 2.5px solid var(--aqua-ink);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  transition: top 250ms ease, width 250ms ease;
+}
+
+.aqua-arm { position: absolute; top: 46px; width: 16px; height: 8px; background: var(--aqua-primary); border-radius: 8px; transition: top 250ms ease; }
+.aqua-arm-left { left: -8px; transform-origin: right center; }
+.aqua-arm-right { right: -8px; transform-origin: left center; }
+
+.aqua-feet { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; }
+.aqua-foot { width: 18px; height: 8px; background: var(--aqua-primary-dark); border-radius: 50%; display: block; }
+
+.aqua-emoji-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46px; line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease, font-size 250ms ease;
+}
+.aqua-emoji-mode .aqua-classic-layer .aqua-body, .aqua-emoji-mode .aqua-classic-layer .aqua-eyes,
+.aqua-emoji-mode .aqua-classic-layer .aqua-blush, .aqua-emoji-mode .aqua-classic-layer .aqua-mouth,
+.aqua-emoji-mode .aqua-classic-layer .aqua-arm, .aqua-emoji-mode .aqua-highlight { opacity: 0; }
+.aqua-emoji-mode .aqua-classic-layer .aqua-emoji-overlay { opacity: 1; }
+
+.aqua-fx { position: absolute; inset: -20px; pointer-events: none; }
+.aqua-fx-particle { position: absolute; top: 50%; left: 50%; font-size: 16px; opacity: 0; }
+
+/* ================================================================
+   Buddy Mode — the optional human companions (Boy / Girl)
+   Reuses .aqua-eye / .aqua-pupil-highlight / .aqua-mouth / .aqua-arm* /
+   .aqua-feet / .aqua-foot for full compatibility with every existing
+   state animation in animations.css (blink, talk, drink, happy, sad,
+   wave, alert, petted...) — only the static shapes below are new.
+   ================================================================ */
+
+:root {
+  --buddy-skin: #f4c9a0;
+  --buddy-hair: #3a2a1e;
+  --buddy-hoodie: #3b82f6;
+  --buddy-hoodie-dark: #1d4ed8;
+  --buddy-sneaker: #ffffff;
+}
+.aqua-character[data-buddy="girl"] {
+  --buddy-hoodie: #f472b6;
+  --buddy-hoodie-dark: #db2777;
+  --buddy-hair: #4a2e22;
+}
+
+.aqua-buddy-body {
+  position: relative;
+  width: 46px;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.aqua-mini .aqua-buddy-body { width: 30px; height: 38px; }
+
+.aqua-buddy-head {
+  position: relative;
+  width: 32px; height: 30px;
+  border-radius: 50% 50% 46% 46%;
+  background: var(--buddy-skin);
+  box-shadow: inset -4px -5px 8px rgba(0,0,0,0.08), inset 3px 4px 6px rgba(255,255,255,0.4);
+  z-index: 2;
+  transition: width 250ms ease, height 250ms ease;
+}
+.aqua-mini .aqua-buddy-head { width: 21px; height: 20px; }
+
+.aqua-buddy-hair {
+  position: absolute;
+  top: -7px; left: -3px; right: -3px;
+  height: 20px;
+  background: var(--buddy-hair);
+  border-radius: 50% 50% 40% 40% / 60% 60% 20% 20%;
+  z-index: 1;
+}
+.aqua-mini .aqua-buddy-hair { top: -5px; height: 13px; }
+
+.aqua-buddy-face {
+  position: absolute; inset: 0;
+  z-index: 3;
+}
+.aqua-buddy-face .aqua-eyes { position: absolute; top: 40%; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.aqua-buddy-face .aqua-eye { width: 6px; height: 7px; background: var(--aqua-ink); }
+.aqua-mini .aqua-buddy-face .aqua-eyes { gap: 5px; }
+.aqua-mini .aqua-buddy-face .aqua-eye { width: 4px; height: 5px; }
+
+.aqua-buddy-face .aqua-mouth {
+  position: absolute; top: 65%; left: 50%;
+  width: 8px; height: 5px;
+  transform: translateX(-50%);
+  border: 1.6px solid #b8543f;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: transparent;
+}
+
+.aqua-buddy-face .aqua-blush { top: 56%; width: 6px; height: 3.5px; }
+.aqua-buddy-face .aqua-blush-left { left: 2px; }
+.aqua-buddy-face .aqua-blush-right { right: 2px; }
+.aqua-mini .aqua-buddy-face .aqua-mouth { top: 62%; width: 5px; height: 3px; border-width: 1.2px; }
+.aqua-mini .aqua-buddy-face .aqua-blush { width: 4px; height: 2.5px; }
+
+.aqua-buddy-eyebrow {
+  position: absolute; top: 30%;
+  width: 7px; height: 2px;
+  background: var(--buddy-hair);
+  border-radius: 2px;
+  transition: transform 200ms ease;
+}
+.aqua-buddy-eyebrow-left { left: 30%; transform-origin: right center; }
+.aqua-buddy-eyebrow-right { right: 30%; transform-origin: left center; }
+
+.aqua-buddy-expr-icon {
+  position: absolute; top: -6px; right: -4px;
+  font-size: 11px; line-height: 1;
+}
+.aqua-buddy-expr-icon::before { content: ''; }
+
+/* ---- Torso (hoodie), arms, bottle, backpack ---- */
+.aqua-buddy-body > .aqua-arm { top: 16px; background: var(--buddy-hoodie); z-index: 2; }
+.aqua-buddy-body > .aqua-arm-left { left: -6px; transform-origin: right center; }
+.aqua-buddy-body > .aqua-arm-right { right: -6px; transform-origin: left center; }
+.aqua-mini .aqua-buddy-body > .aqua-arm { top: 10px; width: 7px; height: 4px; }
+
+.aqua-buddy-body::after {
+  /* hoodie torso, drawn as a pseudo-element so the real box stays a flex container for head/arms */
+  content: '';
+  position: absolute;
+  top: 22px; left: 3px; right: 3px; bottom: 0;
+  background: linear-gradient(180deg, var(--buddy-hoodie), var(--buddy-hoodie-dark));
+  border-radius: 14px 14px 10px 10px;
+  box-shadow: inset 0 -6px 8px rgba(0,0,0,0.15), inset 0 4px 6px rgba(255,255,255,0.25);
+}
+.aqua-mini .aqua-buddy-body::after { top: 14px; }
+
+.aqua-buddy-bottle {
+  position: absolute;
+  right: -3px; bottom: 6px;
+  width: 6px; height: 14px;
+  background: linear-gradient(180deg, #7dd3fc, var(--aqua-primary));
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 3px 3px 2px 2px;
+  z-index: 3;
+  transition: transform 200ms ease;
+}
+.aqua-mini .aqua-buddy-bottle { width: 4px; height: 9px; bottom: 4px; }
+.aqua-state-drinking .aqua-buddy-bottle { transform: rotate(-55deg) translate(2px, -2px); }
+.aqua-state-alert .aqua-buddy-bottle, .aqua-state-talking .aqua-buddy-bottle { transform: rotate(-8deg); }
+
+.aqua-buddy-backpack {
+  position: absolute;
+  width: 16px; height: 20px;
+  bottom: 14px;
+  background: var(--aqua-purple);
+  border-radius: 6px;
+  opacity: 0.9;
+  z-index: 0;
+  transition: opacity 200ms ease;
+}
+.aqua-mini .aqua-buddy-backpack { width: 10px; height: 13px; bottom: 9px; }
+
+.aqua-buddy-layer .aqua-feet { position: static; margin-top: -2px; gap: 10px; }
+.aqua-buddy-layer .aqua-foot {
+  width: 12px; height: 6px;
+  background: var(--buddy-sneaker);
+  border: 1.5px solid var(--aqua-ink);
+  border-radius: 4px 4px 6px 6px;
+}
+.aqua-mini .aqua-buddy-layer .aqua-foot { width: 8px; height: 4px; }
+
+/* ---- Expression system (10 states) — purely a face-level visual, buddy-only ---- */
+.aqua-buddy-face[data-expr="happy"] .aqua-mouth { border-radius: 0 0 8px 8px; width: 10px; }
+.aqua-buddy-face[data-expr="excited"] .aqua-eye { height: 9px; transform: scale(1.1); }
+.aqua-buddy-face[data-expr="excited"] .aqua-mouth { width: 11px; height: 6px; }
+.aqua-buddy-face[data-expr="excited"] .aqua-buddy-expr-icon::before { content: '✨'; }
+.aqua-buddy-face[data-expr="cute"] .aqua-eye { height: 8px; border-radius: 50% 50% 60% 60%; }
+.aqua-buddy-face[data-expr="cute"] .aqua-blush { opacity: 1; }
+.aqua-buddy-face[data-expr="sad"] .aqua-buddy-eyebrow-left { transform: rotate(18deg) translateY(1px); }
+.aqua-buddy-face[data-expr="sad"] .aqua-buddy-eyebrow-right { transform: rotate(-18deg) translateY(1px); }
+.aqua-buddy-face[data-expr="sleepy"] .aqua-eye { height: 2px; transform: translateY(2px); }
+.aqua-buddy-face[data-expr="sleepy"] .aqua-buddy-expr-icon::before { content: '💤'; }
+.aqua-buddy-face[data-expr="thinking"] .aqua-eye { transform: translate(1px, -1px); }
+.aqua-buddy-face[data-expr="thinking"] .aqua-buddy-eyebrow-left { transform: rotate(-10deg) translateY(-1px); }
+.aqua-buddy-face[data-expr="thinking"] .aqua-buddy-expr-icon::before { content: '🤔'; font-size: 10px; }
+.aqua-buddy-face[data-expr="surprised"] .aqua-eye { height: 9px; width: 7px; }
+.aqua-buddy-face[data-expr="surprised"] .aqua-mouth { width: 6px; height: 6px; border-radius: 50%; border-top: 1.6px solid #b8543f; }
+.aqua-buddy-face[data-expr="surprised"] .aqua-buddy-eyebrow-left { transform: translateY(-2px); }
+.aqua-buddy-face[data-expr="surprised"] .aqua-buddy-eyebrow-right { transform: translateY(-2px); }
+.aqua-buddy-face[data-expr="embarrassed"] .aqua-blush { opacity: 1; width: 8px; height: 5px; }
+.aqua-buddy-face[data-expr="embarrassed"] .aqua-buddy-expr-icon::before { content: '💦'; }
+.aqua-buddy-face[data-expr="confident"] .aqua-buddy-eyebrow-left { transform: rotate(-6deg); }
+.aqua-buddy-face[data-expr="confident"] .aqua-buddy-eyebrow-right { transform: rotate(6deg); }
+.aqua-buddy-face[data-expr="thankful"] .aqua-eye { height: 3px; border-radius: 0 0 50% 50%; }
+.aqua-buddy-face[data-expr="thankful"] .aqua-buddy-expr-icon::before { content: '❤️'; font-size: 9px; }
+
+/* ---------- Speech bubble ---------- */
+.aqua-bubble {
+  position: relative;
+  margin-bottom: 10px;
+  max-width: 230px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 28px rgba(15, 37, 64, 0.2);
+  order: -1;
+}
+.aqua-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px; height: 14px;
+  background: inherit;
+  border-right: 1px solid rgba(14, 165, 233, 0.22);
+  border-bottom: 1px solid rgba(14, 165, 233, 0.22);
+}
+.aqua-bubble-hidden { display: none; }
+.aqua-bubble-text { font-size: 13.5px; font-weight: 600; color: var(--aqua-ink); text-align: center; margin-bottom: 10px; }
+.aqua-bubble-no-actions .aqua-bubble-actions { display: none; }
+.aqua-bubble-no-actions .aqua-bubble-text { margin-bottom: 0; }
+.aqua-bubble-actions { display: flex; gap: 8px; }
+
+.aqua-btn {
+  flex: 1; border: none; border-radius: 12px; padding: 7px 10px;
+  font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  transition: transform 140ms cubic-bezier(.34,1.56,.64,1), box-shadow 140ms ease, filter 140ms ease;
+}
+.aqua-btn:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.05); }
+.aqua-btn:active { transform: translateY(0) scale(0.95); }
+.aqua-btn:focus-visible { outline: 2.5px solid var(--aqua-primary-dark); outline-offset: 2px; }
+.aqua-btn-primary { background: linear-gradient(135deg, var(--aqua-secondary), var(--aqua-primary)); color: white; box-shadow: 0 6px 14px rgba(14, 165, 233, 0.4); }
+.aqua-btn-secondary { background: #eef4fa; color: var(--aqua-ink); }
+.aqua-btn-close {
+  flex: 0 0 auto;
+  width: 34px;
+  padding: 7px 0;
+  background: transparent;
+  color: var(--aqua-ink);
+  opacity: 0.55;
+  display: none; /* only Buddy Mode's bubble opts in via .aqua-bubble-has-close */
+}
+.aqua-btn-close:hover { opacity: 0.9; background: #fbe9ee; }
+.aqua-bubble-has-close .aqua-btn-close { display: block; }
+
+/* ---------- Achievement / level-up toast ---------- */
+.aqua-toast {
+  position: fixed;
+  z-index: 2147483001;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  border-radius: 16px;
+  padding: 12px 16px 12px 12px;
+  box-shadow: 0 16px 36px rgba(15, 37, 64, 0.22);
+  max-width: 260px;
+  pointer-events: none;
+}
+.aqua-toast-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--aqua-secondary), var(--aqua-primary));
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  flex-shrink: 0;
+}
+.aqua-toast-title { font-size: 12px; font-weight: 800; color: var(--aqua-ink); }
+.aqua-toast-desc { font-size: 10.5px; color: #5b7590; }
+
+/* ---------- Confetti ---------- */
+.aqua-confetti-piece {
+  position: fixed;
+  top: 0; left: 0;
+  width: 7px; height: 12px;
+  z-index: 2147483002;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+/* Screen-reader only live region for reminder announcements */
+.aqua-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
